@@ -95,6 +95,12 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
 .pv-heat-cod{position:relative;min-height:440px;min-width:700px}
 .pv-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:baseline}
 .pv-clase-tabla{margin-top:14px;max-width:560px}
+.pv-cascada{position:relative;min-height:340px;margin:6px 0 8px}
+.pv-var-take{margin:0 0 12px;color:var(--color-fg-muted)}
+.pv-var-take b.pv-up,.pv-table td.pv-pos{color:var(--color-ok)}
+.pv-var-take b.pv-down,.pv-table td.pv-neg{color:var(--color-bad)}
+.pv-table td.pv-b{font-weight:600}
+.pv-var-tabla tbody tr{cursor:default}
 .pv{container-type:inline-size}
 .pv-hero{position:relative;overflow:hidden;background:#8bcab6;border-radius:calc(var(--cds-radius) * 2);padding:28px 32px 32px;min-height:300px;display:flex;align-items:center}
 .pv-hero-img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:left center;pointer-events:none}
@@ -171,6 +177,33 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
     <h2>Evolución semanal: precio ponderado y volumen de cajas</h2>
     <p class="pv-sub">Arriba, el precio ponderado de cada semana; abajo, las cajas embarcadas. Al elegir una finca, la línea punteada muestra el total de la empresa para comparar. Pasa el cursor para ver el detalle de cada semana.</p>
     <div class="pv-chart dash-skeleton" data-draw="evolucion" data-source="semanal"></div>
+  </section>
+
+  <section class="pv-panel" id="variacion-semanal">
+    <h2>¿Qué explica la variación semanal del precio?</h2>
+    <p class="pv-sub">Compara una semana con la anterior con embarques y reparte el cambio del precio ponderado entre los elementos que lo causaron. <b>Efecto precio</b>: el elemento se vendió más caro o más barato. <b>Efecto mezcla</b>: cambió su peso en las cajas (más cajas de un código barato bajan el promedio aunque ningún precio cambie). Responde a los filtros de finca, mercado, cliente y código.</p>
+    <div class="pv-cli-head">
+      <label>Clase de fruta<select class="dash-select" data-draw="f-var-clase" aria-label="Clase de fruta del análisis de variación" data-source="liq"></select></label>
+      <label>Semanas<select class="dash-select" data-draw="f-var-sem" aria-label="Semanas a comparar" data-source="var_semanas"></select></label>
+      <label>Ver aportes por<select class="dash-select" data-draw="f-var-dim" aria-label="Ver aportes por"></select></label>
+    </div>
+    <p class="pv-take pv-var-take">El precio de <b data-draw="v-clase">—</b> pasó de <b data-draw="v-p0" data-source="variacion_resumen" data-field="precio_ant" data-row="0">—</b> en la semana <b data-draw="v-ant" data-source="variacion_resumen" data-field="sem_ant" data-row="0">—</b> a <b data-draw="v-p1" data-source="variacion_resumen" data-field="precio_act" data-row="0">—</b> en la <b data-draw="v-act" data-source="variacion_resumen" data-field="sem" data-row="0">—</b> (<b data-draw="v-dif" data-source="variacion_resumen" data-field="variacion" data-row="0">—</b> US$). De eso, <b data-draw="v-ep" data-source="variacion_resumen" data-field="efecto_precio" data-row="0">—</b> es efecto precio y <b data-draw="v-em" data-source="variacion_resumen" data-field="efecto_mezcla" data-row="0">—</b> efecto mezcla. El que más pesó por <span data-draw="v-dimname">—</span> fue <b data-draw="v-top" data-source="variacion_resumen" data-field="principal" data-row="0">—</b> (<b data-draw="v-top-a" data-source="variacion_resumen" data-field="principal_aporte" data-row="0">—</b> US$).</p>
+    <div class="pv-cascada dash-skeleton" data-draw="variacion-cascada" data-source="variacion variacion_resumen"></div>
+    <div class="pv-scroll">
+      <table class="pv-table pv-var-tabla" data-source="variacion" data-row-key="elemento">
+        <thead><tr>
+          <th data-field="elemento">Elemento</th>
+          <th class="n" data-field="cajas_ant">Cajas sem. ant.</th>
+          <th class="n" data-field="cajas">Cajas sem.</th>
+          <th class="n" data-field="precio_ant">Precio ant.</th>
+          <th class="n" data-field="precio_act">Precio</th>
+          <th class="n" data-field="efecto_precio">Efecto precio</th>
+          <th class="n" data-field="efecto_mezcla">Efecto mezcla</th>
+          <th class="n" data-field="aporte">Aporte total</th>
+        </tr></thead>
+        <tbody data-draw="variacion-tabla"></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="pv-panel" id="matriz-finca-semana">
@@ -257,6 +290,7 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
       <li>La matriz, el ranking y el detalle muestran todas las fincas con los demás filtros aplicados; la finca elegida se resalta.</li>
       <li><b>Acumulado 2026 por cliente</b> = Σ(precio × cajas) ÷ Σ(cajas con precio en US$) desde la primera semana del periodo elegido hasta cada semana. Sin filtro de semanas, va desde la semana 1 de 2026.</li>
       <li><b>Códigos exportados</b>: solo mercado Exportación. Si una fila trae precio en pesos, su celda aparece punteada y sin precio.</li>
+      <li><b>Variación semanal</b>: aporte de cada elemento = efecto precio (participación de la semana × cambio de su precio) + efecto mezcla (cambio de su participación frente al precio de la semana anterior). La suma de los aportes es exactamente el cambio del precio.</li>
       <li>Datos con corte a la semana 50 de 2026 (archivo actualizado el 21 de diciembre de 2026).</li>
     </ul>
   </details>
@@ -276,6 +310,7 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
 <script src="charts.js"></script>
 <script src="clientes.js"></script>
 <script src="extra.js"></script>
+<script src="variacion.js"></script>
 
 <script>
 fetch('liq_embarques_2026.json').then((r) => r.json()).then((rows) => dash._load('liq', rows))
