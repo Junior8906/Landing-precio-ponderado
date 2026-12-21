@@ -185,7 +185,7 @@
     if (prom != null) {
       svg.append('line').attr('x1', x.range()[0]).attr('x2', x.range()[1]).attr('y1', yP(prom)).attr('y2', yP(prom))
         .style('stroke', C()[1]).attr('stroke-width', 1.5).attr('stroke-dasharray', '6 4');
-      svg.append('text').attr('class', 'pv-strong').attr('x', x.range()[1] - 4).attr('y', yP(prom) - 6).attr('text-anchor', 'end').style('paint-order', 'stroke').style('stroke', 'var(--color-panel)').attr('stroke-width', 4).attr('stroke-linejoin', 'round').text('Prom. ponderado ' + F.p(prom));
+      svg.append('text').attr('class', 'pv-strong').attr('x', x.range()[1] - 4).attr('y', yP(prom) - 6).attr('text-anchor', 'end').style('paint-order', 'stroke').style('stroke', 'var(--color-panel)').attr('stroke-width', 4).attr('stroke-linejoin', 'round').text('Prom. ' + F.p(prom));
     }
     const lp = svg.append('path').datum(rows).attr('d', line('precio')).attr('fill', 'none').style('stroke', C()[0]).attr('stroke-width', 2);
     if (anim) { const len = lp.node().getTotalLength(); lp.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len).transition().duration(800).attr('stroke-dashoffset', 0).on('end', () => lp.attr('stroke-dasharray', null)); }
