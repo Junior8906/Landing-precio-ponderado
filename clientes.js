@@ -168,7 +168,8 @@ dash.calc('clientes', {
     const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
       .attr('role', 'img').attr('aria-label', 'Precio ponderado semanal y acumulado 2026 del cliente ' + cur);
     const vals = rows.flatMap((r) => [r.precio, r.acum, r.emp_acum]).filter((v) => v != null);
-    const yP = d3.scaleLinear().domain(d3.extent(vals)).nice(5);
+    let [yLo, yHi] = d3.extent(vals); if (yHi - yLo < 0.4) { const m = (yLo + yHi) / 2; yLo = m - 0.2; yHi = m + 0.2; }
+    const yP = d3.scaleLinear().domain([yLo, yHi]).nice(5);
     if (yP.domain()[0] === yP.domain()[1]) yP.domain([yP.domain()[0] - 0.5, yP.domain()[1] + 0.5]);
     const yC = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.cajas) || 1]).nice(3);
     const ml = Math.ceil(Math.max(...yP.ticks(5).map((t) => textW(svg, f2(t))), ...yC.ticks(3).map((t) => textW(svg, F.k(t))))) + 10;

@@ -146,7 +146,8 @@
 
     const kp0 = dash.data('kpis'); const prom0 = kp0.status === 'ok' && kp0.data && kp0.data[0] ? kp0.data[0].precio : null;
     const vals = rows.flatMap((r) => [r.precio, sel ? r.precio_empresa : null]).concat([prom0]).filter((v) => v != null);
-    const yP = d3.scaleLinear().domain(d3.extent(vals)).nice(5);
+    let [yLo, yHi] = d3.extent(vals); if (yHi - yLo < 0.4) { const m = (yLo + yHi) / 2; yLo = m - 0.2; yHi = m + 0.2; }
+    const yP = d3.scaleLinear().domain([yLo, yHi]).nice(5);
     if (yP.domain()[0] === yP.domain()[1]) yP.domain([yP.domain()[0] - 0.5, yP.domain()[1] + 0.5]);
     const yC = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.cajas) || 1]).nice(3);
     const ml = Math.ceil(Math.max(...yP.ticks(5).map((t) => textW(svg, f2(t))), ...yC.ticks(3).map((t) => textW(svg, F.k(t))))) + 10;
@@ -193,7 +194,7 @@
     const pts = rows.filter((r) => r.precio != null);
     if (pts.length <= 60) svg.append('g').selectAll('circle').data(pts).join('circle')
       .attr('cx', (r) => cx(r.sem)).attr('cy', (r) => yP(r.precio)).attr('r', 2.5).style('fill', C()[0]);
-    if (lastP) svg.append('text').attr('class', 'pv-strong').attr('x', cx(lastP.sem) + 8).attr('y', yP(lastP.precio)).attr('dy', '0.35em').text(F.p(lastP.precio));
+    if (lastP && !(prom != null && Math.abs(yP(lastP.precio) - yP(prom)) < 14)) svg.append('text').attr('class', 'pv-strong').attr('x', cx(lastP.sem) + 8).attr('y', yP(lastP.precio)).attr('dy', '0.35em').text(F.p(lastP.precio));
 
     // capa de hover
     const tip = tipIn(el);

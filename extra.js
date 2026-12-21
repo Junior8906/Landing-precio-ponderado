@@ -223,7 +223,8 @@ dash.calc('clases', {
     const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
       .attr('role', 'img').attr('aria-label', 'Precio ponderado semanal y mezcla de cajas por clase de fruta');
     const vals = data.map((r) => r.precio).filter((v) => v != null);
-    const yP = d3.scaleLinear().domain(d3.extent(vals)).nice(5);
+    let [yLo, yHi] = d3.extent(vals); if (yHi - yLo < 0.4) { const m = (yLo + yHi) / 2; yLo = m - 0.2; yHi = m + 0.2; }
+    const yP = d3.scaleLinear().domain([yLo, yHi]).nice(5);
     if (yP.domain()[0] === yP.domain()[1]) yP.domain([yP.domain()[0] - 0.5, yP.domain()[1] + 0.5]);
     const yM = d3.scaleLinear().domain([0, 1]);
     const ml = Math.ceil(Math.max(...yP.ticks(5).map((t) => textW(svg, f2(t))), textW(svg, '100%'))) + 10;
