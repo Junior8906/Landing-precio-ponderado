@@ -101,6 +101,11 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
 .pv-var-take b.pv-down,.pv-table td.pv-neg{color:var(--color-bad)}
 .pv-table td.pv-b{font-weight:600}
 .pv-var-tabla tbody tr{cursor:default}
+[data-var-modo][hidden]{display:none!important}
+.pv-var-periodos{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-xl);margin:0 0 14px}
+.pv-var-grp{display:flex;flex-wrap:wrap;align-items:end;gap:var(--cds-gap-sm)}
+.pv-var-grp label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);width:150px}
+.pv-var-tag{font-size:var(--cds-font-size-caption);font-weight:600;color:var(--color-fg);width:100%}
 .pv{container-type:inline-size}
 .pv-hero{position:relative;overflow:hidden;background:#8bcab6;border-radius:calc(var(--cds-radius) * 2);padding:28px 32px 32px;min-height:300px;display:flex;align-items:center}
 .pv-hero-img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:left center;pointer-events:none}
@@ -180,23 +185,33 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
   </section>
 
   <section class="pv-panel" id="variacion-semanal">
-    <h2>¿Qué explica la variación semanal del precio?</h2>
-    <p class="pv-sub">Compara una semana con la anterior con embarques y reparte el cambio del precio ponderado entre los elementos que lo causaron. <b>Efecto precio</b>: el elemento se vendió más caro o más barato. <b>Efecto mezcla</b>: cambió su peso en las cajas (más cajas de un código barato bajan el promedio aunque ningún precio cambie). Responde a los filtros de finca, mercado, cliente y código.</p>
+    <h2>¿Qué explica la variación del precio?</h2>
+    <p class="pv-sub">Compara dos periodos (una semana con la anterior, un mes con el anterior o dos rangos de semanas que tú eliges) y reparte el cambio del precio ponderado entre los elementos que lo causaron. <b>Efecto precio</b>: el elemento se vendió más caro o más barato. <b>Efecto mezcla</b>: cambió su peso en las cajas (más cajas de un código barato bajan el promedio aunque ningún precio cambie). Responde a los filtros de finca, mercado, cliente y código.</p>
     <div class="pv-cli-head">
       <label>Clase de fruta<select class="dash-select" data-draw="f-var-clase" aria-label="Clase de fruta del análisis de variación" data-source="liq"></select></label>
-      <label>Semanas<select class="dash-select" data-draw="f-var-sem" aria-label="Semanas a comparar" data-source="var_semanas"></select></label>
+      <label>Comparar<select class="dash-select" data-draw="f-var-modo" aria-label="Tipo de comparación"></select></label>
+      <label data-var-modo="semana">Semanas<select class="dash-select" data-draw="f-var-sem" aria-label="Semanas a comparar" data-source="var_semanas"></select></label>
+      <label data-var-modo="mes" hidden>Meses<select class="dash-select" data-draw="f-var-mes" aria-label="Meses a comparar" data-source="var_meses"></select></label>
       <label>Ver aportes por<select class="dash-select" data-draw="f-var-dim" aria-label="Ver aportes por"></select></label>
     </div>
-    <p class="pv-take pv-var-take">El precio de <b data-draw="v-clase">—</b> pasó de <b data-draw="v-p0" data-source="variacion_resumen" data-field="precio_ant" data-row="0">—</b> en la semana <b data-draw="v-ant" data-source="variacion_resumen" data-field="sem_ant" data-row="0">—</b> a <b data-draw="v-p1" data-source="variacion_resumen" data-field="precio_act" data-row="0">—</b> en la <b data-draw="v-act" data-source="variacion_resumen" data-field="sem" data-row="0">—</b> (<b data-draw="v-dif" data-source="variacion_resumen" data-field="variacion" data-row="0">—</b> US$). De eso, <b data-draw="v-ep" data-source="variacion_resumen" data-field="efecto_precio" data-row="0">—</b> es efecto precio y <b data-draw="v-em" data-source="variacion_resumen" data-field="efecto_mezcla" data-row="0">—</b> efecto mezcla. El que más pesó por <span data-draw="v-dimname">—</span> fue <b data-draw="v-top" data-source="variacion_resumen" data-field="principal" data-row="0">—</b> (<b data-draw="v-top-a" data-source="variacion_resumen" data-field="principal_aporte" data-row="0">—</b> US$).</p>
+    <div class="pv-var-periodos" data-var-modo="periodo" hidden>
+      <div class="pv-var-grp"><span class="pv-var-tag">Periodo A</span>
+        <label>Desde<select class="dash-select" data-draw="f-var-a1" aria-label="Periodo A desde" data-source="var_base"></select></label>
+        <label>Hasta<select class="dash-select" data-draw="f-var-a2" aria-label="Periodo A hasta" data-source="var_base"></select></label></div>
+      <div class="pv-var-grp"><span class="pv-var-tag">Periodo B</span>
+        <label>Desde<select class="dash-select" data-draw="f-var-b1" aria-label="Periodo B desde" data-source="var_base"></select></label>
+        <label>Hasta<select class="dash-select" data-draw="f-var-b2" aria-label="Periodo B hasta" data-source="var_base"></select></label></div>
+    </div>
+    <p class="pv-take pv-var-take">El precio de <b data-draw="v-clase">—</b> pasó de <b data-draw="v-p0" data-source="variacion_resumen" data-field="precio_ant" data-row="0">—</b> en <b data-draw="v-ant" data-source="variacion_resumen" data-field="en_ant" data-row="0">—</b> a <b data-draw="v-p1" data-source="variacion_resumen" data-field="precio_act" data-row="0">—</b> en <b data-draw="v-act" data-source="variacion_resumen" data-field="en_act" data-row="0">—</b> (<b data-draw="v-dif" data-source="variacion_resumen" data-field="variacion" data-row="0">—</b> US$). De eso, <b data-draw="v-ep" data-source="variacion_resumen" data-field="efecto_precio" data-row="0">—</b> es efecto precio y <b data-draw="v-em" data-source="variacion_resumen" data-field="efecto_mezcla" data-row="0">—</b> efecto mezcla. El que más pesó por <span data-draw="v-dimname">—</span> fue <b data-draw="v-top" data-source="variacion_resumen" data-field="principal" data-row="0">—</b> (<b data-draw="v-top-a" data-source="variacion_resumen" data-field="principal_aporte" data-row="0">—</b> US$).</p>
     <div class="pv-cascada dash-skeleton" data-draw="variacion-cascada" data-source="variacion variacion_resumen"></div>
     <div class="pv-scroll">
       <table class="pv-table pv-var-tabla" data-source="variacion" data-row-key="elemento">
         <thead><tr>
           <th data-field="elemento">Elemento</th>
-          <th class="n" data-field="cajas_ant">Cajas sem. ant.</th>
-          <th class="n" data-field="cajas">Cajas sem.</th>
-          <th class="n" data-field="precio_ant">Precio ant.</th>
-          <th class="n" data-field="precio_act">Precio</th>
+          <th class="n" data-field="cajas_ant">Cajas antes</th>
+          <th class="n" data-field="cajas">Cajas después</th>
+          <th class="n" data-field="precio_ant">Precio antes</th>
+          <th class="n" data-field="precio_act">Precio después</th>
           <th class="n" data-field="efecto_precio">Efecto precio</th>
           <th class="n" data-field="efecto_mezcla">Efecto mezcla</th>
           <th class="n" data-field="aporte">Aporte total</th>
@@ -290,7 +305,7 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
       <li>La matriz, el ranking y el detalle muestran todas las fincas con los demás filtros aplicados; la finca elegida se resalta.</li>
       <li><b>Acumulado 2026 por cliente</b> = Σ(precio × cajas) ÷ Σ(cajas con precio en US$) desde la primera semana del periodo elegido hasta cada semana. Sin filtro de semanas, va desde la semana 1 de 2026.</li>
       <li><b>Códigos exportados</b>: solo mercado Exportación. Si una fila trae precio en pesos, su celda aparece punteada y sin precio.</li>
-      <li><b>Variación semanal</b>: aporte de cada elemento = efecto precio (participación de la semana × cambio de su precio) + efecto mezcla (cambio de su participación frente al precio de la semana anterior). La suma de los aportes es exactamente el cambio del precio.</li>
+      <li><b>Variación del precio</b> (semana, mes o periodos de semanas; el mes es el de la columna Mes del Excel): aporte de cada elemento = efecto precio (participación de la semana × cambio de su precio) + efecto mezcla (cambio de su participación frente al precio de la semana anterior). La suma de los aportes es exactamente el cambio del precio.</li>
       <li>Datos con corte a la semana 50 de 2026 (archivo actualizado el 21 de diciembre de 2026).</li>
     </ul>
   </details>
