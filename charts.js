@@ -61,7 +61,7 @@
   slicer('desde', 'Desde el inicio', weeks);
   slicer('hasta', 'Hasta la última', weeks);
   slicer('mercado', 'Todos los mercados', (r) => uniq(r, 'mercado'));
-  slicer('clase', 'Todas las clases', (r) => uniq(r, 'clase'));
+  slicer('clase', 'Todas las clases', (r) => uniq(r, 'clase').map(([v]) => [v, v.charAt(0) + v.slice(1).toLowerCase()]));
   slicer('cliente', 'Todos los clientes', (r) => uniq(r, 'cliente'));
   slicer('codigo', 'Todos los códigos', (r) => [...new Set(r.map((x) => x.codigo))].sort((a, b) => parseInt(a) - parseInt(b)).map((v) => [v, v]));
   document.querySelectorAll('#pv-reset').forEach((b) => b.addEventListener('click', () => dash.resetParams()));
