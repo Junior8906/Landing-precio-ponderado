@@ -1,6 +1,6 @@
 // ---------- Códigos exportados por finca ----------
 dash.calc('codigos_base', {
-  inputs: ['liq'],
+  inputs: ['liq_f'],
   title: 'Embarques de exportación de la finca elegida',
   description: 'Filas del mercado Exportación con los filtros de la página (menos finca) y la finca elegida en la sección de códigos.',
   fn: (liq) => {
@@ -50,7 +50,7 @@ dash.calc('codigo_semana', {
 
 // ---------- Clase de fruta ----------
 dash.calc('filtrado_sin_clase', {
-  inputs: ['liq'],
+  inputs: ['liq_f'],
   title: 'Embarques de todas las clases de fruta',
   description: 'Filas con todos los filtros de la página excepto el de clase de fruta, para comparar clases entre sí.',
   fn: (liq) => {

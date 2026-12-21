@@ -1,7 +1,7 @@
 // Motor mínimo para que la página funcione sola (fuera de Claude):
 // carga el JSON, calcula los resúmenes, guarda los filtros y redibuja.
 window.dash = (function () {
-  const DEFAULTS = { finca: '', mes: '', desde: '', hasta: '', mercado: '', clase: '', cliente: '', codigo: '', cli: '', fcod: '', var_clase: 'PREMIUM', var_sem: '', var_dim: 'codigo', var_modo: 'semana', var_mes: '', var_a1: '', var_a2: '', var_b1: '', var_b2: '' };
+  const DEFAULTS = { exito: '', finca: '', mes: '', desde: '', hasta: '', mercado: '', clase: '', cliente: '', codigo: '', cli: '', fcod: '', var_clase: 'PREMIUM', var_sem: '', var_dim: 'codigo', var_modo: 'semana', var_mes: '', var_a1: '', var_a2: '', var_b1: '', var_b2: '' };
   const sources = {}, calcs = {}, draws = {}, onData = [];
   let params = { ...DEFAULTS }, cache = {};
 

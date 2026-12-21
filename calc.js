@@ -1,5 +1,16 @@
-dash.calc('filtrado', {
+// Filtro Premium Éxito: con Éxito (todo), sin los códigos Éxito o solo los códigos Éxito.
+dash.calc('liq_f', {
   inputs: ['liq'],
+  title: 'Embarques según el filtro Éxito',
+  description: 'Todas las filas, o sin los códigos marcados PREM ÉXITO en la hoja Especificaciones, o solo esos códigos.',
+  fn: (liq) => {
+    const e = dash.params().exito;
+    return e === 'sin' ? liq.filter((r) => !r.exito) : e === 'solo' ? liq.filter((r) => r.exito) : liq;
+  },
+});
+
+dash.calc('filtrado', {
+  inputs: ['liq_f'],
   title: 'Embarques con los filtros aplicados',
   description: 'Filas de 2026 que cumplen todos los filtros de la página (finca, mes, semanas, mercado, clase, cliente y código).',
   fn: (liq) => {
@@ -14,7 +25,7 @@ dash.calc('filtrado', {
 });
 
 dash.calc('filtrado_empresa', {
-  inputs: ['liq'],
+  inputs: ['liq_f'],
   title: 'Embarques de todas las fincas',
   description: 'Las mismas filas pero sin filtrar por finca, para comparar con el total de la empresa.',
   fn: (liq) => {
@@ -117,4 +128,10 @@ dash.calc('fincas', {
     }
     return out.sort((a, b) => b.cajas - a.cajas);
   },
+});
+
+dash.draw('f-exito', (sel) => {
+  sel.replaceChildren(new Option('Con Éxito', ''), new Option('Sin Éxito', 'sin'), new Option('Solo Éxito', 'solo'));
+  sel.value = dash.params().exito || '';
+  sel.onchange = () => dash.setParams({ exito: sel.value || null });
 });

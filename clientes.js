@@ -1,5 +1,5 @@
 dash.calc('filtrado_clientes', {
-  inputs: ['liq'],
+  inputs: ['liq_f'],
   title: 'Embarques de todos los clientes',
   description: 'Filas con todos los filtros de la página excepto el de cliente, para comparar clientes entre sí.',
   fn: (liq) => {

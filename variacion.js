@@ -3,7 +3,7 @@
 // efecto precio = cambio del precio de cada elemento, con la mezcla de la semana actual;
 // efecto mezcla = cambio de participación de cada elemento (incluye los que entran o salen).
 dash.calc('var_base', {
-  inputs: ['liq'],
+  inputs: ['liq_f'],
   title: 'Embarques para el análisis de variación',
   description: 'Filas con los filtros de finca, mercado, cliente y código de la página, y la clase de fruta elegida en la sección de variación.',
   fn: (liq) => {
@@ -122,7 +122,7 @@ dash.calc('variacion_resumen', {
 (function () {
   const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['US$', ''] });
   const f2 = L.format(',.2f'), f3 = L.format(',.3f'), f0 = L.format(',.0f'), fp = L.format('.1%');
-  const sg = (v, f) => (v == null ? '—' : (v > 0.0005 ? '+' : v < -0.0005 ? '−' : '±') + f(Math.abs(v)));
+  const sg = (v, f) => { if (v == null) return '—'; const t = f(Math.abs(v)); return (/^[0,.]+$/.test(t) ? '±' : v > 0 ? '+' : '−') + t; };
   const corto = (s, n) => { s = String(s); const h = Math.floor(s.length / 2); if (s.length > 10 && s.slice(0, h).trim() === s.slice(h).trim()) s = s.slice(0, h).trim(); return s.length > n ? s.slice(0, n - 1).trim() + '…' : s; };
   const NOMBRE = { codigo: 'Código', cliente: 'Cliente', finca: 'Finca' };
   const dimActual = () => (['codigo', 'cliente', 'finca'].includes(dash.params().var_dim) ? dash.params().var_dim : 'codigo');
@@ -186,7 +186,7 @@ dash.calc('variacion_resumen', {
   txt('v-act', (el, r) => { el.textContent = r.en_act; });
   txt('v-p0', (el, r) => { el.textContent = f2(r.precio_ant); });
   txt('v-p1', (el, r) => { el.textContent = f2(r.precio_act); });
-  const col = (el, v) => { el.classList.toggle('pv-up', v > 0.0005); el.classList.toggle('pv-down', v < -0.0005); };
+  const col = (el, v) => { el.classList.toggle('pv-up', v >= 0.005); el.classList.toggle('pv-down', v <= -0.005); };
   txt('v-dif', (el, r) => { el.textContent = sg(r.variacion, f2); col(el, r.variacion); });
   txt('v-ep', (el, r) => { el.textContent = sg(r.efecto_precio, f2); col(el, r.efecto_precio); });
   txt('v-em', (el, r) => { el.textContent = sg(r.efecto_mezcla, f2); col(el, r.efecto_mezcla); });

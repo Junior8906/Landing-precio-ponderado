@@ -150,6 +150,7 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
     <label>Semana hasta<select class="dash-select" data-draw="f-hasta" aria-label="Semana hasta" data-source="liq"></select></label>
     <label>Mercado<select class="dash-select" data-draw="f-mercado" aria-label="Mercado" data-source="liq"></select></label>
     <label>Clase de fruta<select class="dash-select" data-draw="f-clase" aria-label="Clase de fruta" data-source="liq"></select></label>
+    <label>Premium Éxito<select class="dash-select" data-draw="f-exito" aria-label="Premium Éxito"></select></label>
     <label>Cliente<select class="dash-select" data-draw="f-cliente" aria-label="Cliente" data-source="liq"></select></label>
     <label>Código de caja<select class="dash-select" data-draw="f-codigo" aria-label="Código de caja" data-source="liq"></select></label>
     <button type="button" class="pv-btn" id="pv-reset">Limpiar filtros</button>
@@ -301,6 +302,7 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
       <li><b>Precio ponderado</b> = Σ(precio de venta × cajas) ÷ Σ(cajas con precio en US$). Se calcula igual por semana, por finca y para el total.</li>
       <li><b>Fuente:</b> hoja BD_Liq_Embarques del archivo «Evolución Mezcla y Precio de Venta», solo año 2026. Columnas usadas: Semana, Año, Cliente, Total cajas, Código y nombre de producto, Clase de fruta, Mercado, Finca, Precio de venta y Mes.</li>
       <li><b>Precios en US$:</b> los códigos 4011, 4019, 4023 y 4024 venían con el precio en pesos; con la actualización del 17 de noviembre de 2026 ya están en dólares y entran al ponderado. Si alguna fila vuelve a traer un precio en pesos (mayor a 1.000), sus cajas cuentan en el volumen pero quedan fuera del ponderado.</li>
+      <li><b>Premium Éxito</b>: códigos marcados «PREM ÉXITO» en la columna Clase de fruta de la hoja Especificaciones (hoy 4011, 4012, 4019, 4023 y 4024). El filtro deja verlos incluidos, excluidos o solos en toda la página.</li>
       <li><b>Nombres de finca</b> sin tildes ni números (por ejemplo, Génesis1 → Genesis, Montecristo2 → Montecristo, Canthó → Cantho). La clase «Premium» se unificó con «PREMIUM».</li>
       <li>La matriz, el ranking y el detalle muestran todas las fincas con los demás filtros aplicados; la finca elegida se resalta.</li>
       <li><b>Acumulado 2026 por cliente</b> = Σ(precio × cajas) ÷ Σ(cajas con precio en US$) desde la primera semana del periodo elegido hasta cada semana. Sin filtro de semanas, va desde la semana 1 de 2026.</li>
