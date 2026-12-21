@@ -66,6 +66,7 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
 .pv-legend{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 10px;align-items:center}
 .pv-legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .pv-legend i.dash{height:0;border-top:2px dashed var(--cds-chart-reference);background:none}
+.pv-legend i.prom{height:0;border-top:2px dashed var(--c2,#c98500);background:none}
 .pv-legend i.sq{width:12px;height:12px;border-radius:2px}
 .pv svg text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
 .pv svg .tick line{stroke:var(--cds-chart-grid)}
@@ -181,7 +182,7 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
 
   <section class="pv-panel" id="evolucion-semanal">
     <h2>Evolución semanal: precio ponderado y volumen de cajas</h2>
-    <p class="pv-sub">Arriba, el precio ponderado de cada semana; abajo, las cajas embarcadas. Al elegir una finca, la línea punteada muestra el total de la empresa para comparar. Pasa el cursor para ver el detalle de cada semana.</p>
+    <p class="pv-sub">Arriba, el precio ponderado de cada semana; abajo, las cajas embarcadas. La línea segmentada dorada es el precio ponderado promedio del periodo filtrado; al elegir una finca, la línea punteada gris muestra el total de la empresa. Pasa el cursor para ver el detalle de cada semana.</p>
     <div class="pv-chart dash-skeleton" data-draw="evolucion" data-source="semanal"></div>
   </section>
 

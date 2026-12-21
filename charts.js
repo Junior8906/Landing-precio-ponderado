@@ -133,6 +133,8 @@
     const addLeg = (cls, color, label) => { const s = document.createElement('span'); const i = document.createElement('i'); if (cls) i.className = cls; if (color) i.style.background = color; s.append(i, document.createTextNode(label)); legend.append(s); };
     addLeg('', C()[0], sel ? 'Precio ' + p.finca : 'Precio empresa');
     if (sel) addLeg('dash', null, 'Precio empresa');
+    const kp = dash.data('kpis'); const prom = kp.status === 'ok' && kp.data && kp.data[0] ? kp.data[0].precio : null;
+    if (prom != null) addLeg('prom', null, 'Promedio del periodo');
     addLeg('sq', C()[0], sel ? 'Cajas ' + p.finca : 'Cajas empresa');
     el.append(legend);
 
@@ -142,7 +144,8 @@
     const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
       .attr('role', 'img').attr('aria-label', 'Precio ponderado semanal y cajas por semana, 2026');
 
-    const vals = rows.flatMap((r) => [r.precio, sel ? r.precio_empresa : null]).filter((v) => v != null);
+    const kp0 = dash.data('kpis'); const prom0 = kp0.status === 'ok' && kp0.data && kp0.data[0] ? kp0.data[0].precio : null;
+    const vals = rows.flatMap((r) => [r.precio, sel ? r.precio_empresa : null]).concat([prom0]).filter((v) => v != null);
     const yP = d3.scaleLinear().domain(d3.extent(vals)).nice(5);
     if (yP.domain()[0] === yP.domain()[1]) yP.domain([yP.domain()[0] - 0.5, yP.domain()[1] + 0.5]);
     const yC = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.cajas) || 1]).nice(3);
@@ -179,6 +182,11 @@
     const line = (k) => d3.line().defined((r) => r[k] != null).x((r) => cx(r.sem)).y((r) => yP(r[k]));
     if (sel) svg.append('path').datum(rows).attr('d', line('precio_empresa')).attr('fill', 'none')
       .style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
+    if (prom != null) {
+      svg.append('line').attr('x1', x.range()[0]).attr('x2', x.range()[1]).attr('y1', yP(prom)).attr('y2', yP(prom))
+        .style('stroke', C()[1]).attr('stroke-width', 1.5).attr('stroke-dasharray', '6 4');
+      svg.append('text').attr('class', 'pv-strong').attr('x', x.range()[1] - 4).attr('y', yP(prom) - 6).attr('text-anchor', 'end').style('paint-order', 'stroke').style('stroke', 'var(--color-panel)').attr('stroke-width', 4).attr('stroke-linejoin', 'round').text('Promedio ' + F.p(prom));
+    }
     const lp = svg.append('path').datum(rows).attr('d', line('precio')).attr('fill', 'none').style('stroke', C()[0]).attr('stroke-width', 2);
     if (anim) { const len = lp.node().getTotalLength(); lp.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len).transition().duration(800).attr('stroke-dashoffset', 0).on('end', () => lp.attr('stroke-dasharray', null)); }
     evoAnimated = true;
