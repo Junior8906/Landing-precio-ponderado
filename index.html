@@ -302,6 +302,7 @@ span.dash-skeleton::after,b.dash-skeleton::after{inset:20% 0;min-width:3em}
     <ul>
       <li><b>Precio ponderado</b> = Σ(precio de venta × cajas) ÷ Σ(cajas con precio en US$). Se calcula igual por semana, por finca y para el total.</li>
       <li><b>Fuente:</b> hoja BD_Liq_Embarques del archivo «Evolución Mezcla y Precio de Venta», solo año 2026. Columnas usadas: Semana, Año, Cliente, Total cajas, Código y nombre de producto, Clase de fruta, Mercado, Finca, Precio de venta y Mes.</li>
+      <li><b>Precio de venta según FC</b>: si el factor de conversión (columna AD) es menor o igual a 1 se usa el PV de la columna AP; si es mayor a 1 se usa el Precio C de la columna AE.</li>
       <li><b>Precios en US$:</b> los códigos 4011, 4019, 4023 y 4024 venían con el precio en pesos; con la actualización del 17 de noviembre de 2026 ya están en dólares y entran al ponderado. Si alguna fila vuelve a traer un precio en pesos (mayor a 1.000), sus cajas cuentan en el volumen pero quedan fuera del ponderado.</li>
       <li><b>Premium Éxito</b>: códigos marcados «PREM ÉXITO» en la columna Clase de fruta de la hoja Especificaciones (hoy 4011, 4012, 4019, 4023 y 4024). El filtro deja verlos incluidos, excluidos o solos en toda la página.</li>
       <li><b>Nombres de finca</b> sin tildes ni números (por ejemplo, Génesis1 → Genesis, Montecristo2 → Montecristo, Canthó → Cantho). La clase «Premium» se unificó con «PREMIUM».</li>
